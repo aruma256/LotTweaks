@@ -17,10 +17,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.github.aruma256.lottweaks.LotTweaks"
+			"com.github.aruma256.lottweaks.fabric.LotTweaksFabric"
 		],
 		"client": [
-			"com.github.aruma256.lottweaks.LotTweaksClient"
+			"com.github.aruma256.lottweaks.fabric.LotTweaksFabricClient"
 		]
 	},
 	"mixins": [
@@ -30,7 +30,7 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.19.5",
+		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*"

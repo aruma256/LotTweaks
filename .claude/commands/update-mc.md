@@ -28,7 +28,7 @@ mod_version=...
 **注意**:
 - 2026年以降はメジャーバージョンが年（例: `26.1`）になっている
 - `mod_version` はコード変更が伴うときのみ上げる。MCのパッチバージョン更新（例: `26.1` → `26.1.1`）でAPI変更がなく無修正で済んだ場合は据え置く
-- `mod_version` を変更する場合は `src/main/java/com/github/aruma256/lottweaks/LotTweaks.java` の `VERSION` 定数も同じ値に更新すること
+- バージョンは `mod_version` だけで管理する（handshake で送るバージョンも `fabric.mod.json` 経由でここから取る）
 
 ## 2.5. build.gradle の確認（26.1 以降）
 
@@ -82,4 +82,6 @@ IDEでGradleプロジェクトを再インポート（ユーザーに依頼）�
 
 ## 8. 動作確認
 
-ユーザーに依頼
+`./gradlew build` と `./gradlew runClientGameTest`（実クライアントで主要機能を通しで検証）を通す。新しいアイテムの追加・削除で `DefaultItemGroupsTest` が落ちたら `common/src/client/resources/assets/lottweaks/default-item-groups.json` を直す。
+
+その上で、ユーザーに実機での動作確認を依頼する。
