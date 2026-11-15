@@ -1,0 +1,22 @@
+{
+  "key.category.lottweaks.keys": "LotTweaks",
+  "key.lottweaks.smart_pick": "スマートピック",
+  "key.lottweaks.palette": "パレット",
+  "key.lottweaks.replace_block": "ブロック置換",
+  "key.lottweaks.reach_extension": "リーチ延長",
+  "lottweaks.editor.title": "パレットエディタ",
+  "lottweaks.editor.group": "グループ %s",
+  "lottweaks.editor.new_cycle": "新規サイクル",
+  "lottweaks.editor.inventory_hint": "下のアイテムをクリックで追加",
+  "lottweaks.editor.duplicate_in_cycle": "このサイクルに登録済みです",
+  "lottweaks.editor.duplicate_in_group": "このグループの別のサイクルで使用されています",
+  "lottweaks.editor.cycle_removed": "LotTweaks: アイテムが2個未満のサイクルを削除しました",
+  "lottweaks.command.reload_succeeded": "LotTweaks: 設定を再読み込みしました。",
+  "lottweaks.command.add.succeeded": "LotTweaks: %s 個のアイテムをグループ %s に追加しました。",
+  "lottweaks.command.add.duplicate": "LotTweaks: '%s' は登録済みです（スロット %s）。",
+  "lottweaks.command.add.hotbar_empty": "LotTweaks: ホットバーが空です。",
+  "lottweaks.command.add.too_few": "LotTweaks: サイクルの作成には2個以上のアイテムが必要です。",
+  "lottweaks.config.editing_disabled": "LotTweaks: 設定を完全に読み込めなかったため、編集と保存を停止しました。LotTweaks-ItemGroups.json を修正して /lottweaks reload を実行してください。",
+  "lottweaks.config.save_failed": "LotTweaks: 設定ファイルへの保存に失敗しました。変更はメモリ上にのみ反映されています。詳細はログを確認してください。",
+  "lottweaks.hud.server_required": "[LotTweaks] サーバー側への導入（%s 以降）が必要です。"
+}

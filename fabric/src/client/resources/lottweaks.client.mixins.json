@@ -1,13 +1,15 @@
 {
-    "required": true,
-    "package": "com.github.aruma256.lottweaks.mixin.client",
-    "compatibilityLevel": "JAVA_21",
-    "client": [
-        "MouseScrollRedirector",
-        "HotbarRendererHook",
-        "VanillaPickInvoker"
-    ],
-    "injectors": {
-        "defaultRequire": 1
-    }
+	"required": true,
+	"package": "com.github.aruma256.lottweaks.fabric.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AbstractContainerScreenAccessor",
+		"ContainerKeyHook",
+		"MouseScrollRedirector",
+		"HotbarRendererHook",
+		"VanillaPickInvoker"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
 }

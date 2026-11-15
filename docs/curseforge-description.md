@@ -16,7 +16,7 @@ Break, place, and pick blocks up to 100+ blocks away. Hold the key (default: **U
 
 Hold the key (default: **R**) and scroll to swap the held item for the next one in the same item group — for example, stone → granite → diorite, or oak planks → birch planks. Double-tap to switch between palette groups.
 
-Item groups are defined in `LotTweaks-ItemGroups.json` and can be edited freely. Items with components such as enchantments or custom names are supported, so an enchanted bow or a renamed item can be registered as its own palette entry.
+Item groups can be edited in game: open your inventory, hover an item and press the Palette key to open the **Palette Editor**, where you can add items from your inventory, reorder them, and remove them. They are stored in `LotTweaks-ItemGroups.json`, which can also be edited by hand. Items with components such as enchantments or custom names are supported, so an enchanted bow or a renamed item can be registered as its own palette entry.
 
 > Client-side only.
 
@@ -49,7 +49,7 @@ All keys can be rebound from the standard Minecraft Controls screen.
 
 All commands are client-side.
 
-- `/lottweaks add` — Register the items in your hotbar as a new entry in the **primary** palette group.
+- `/lottweaks add` (or `/lottweaks add 1`) — Register the items in your hotbar as a new entry in the **primary** palette group. Unlike the Palette Editor, this keeps components such as enchantments.
 - `/lottweaks add 2` — Register the items in your hotbar as a new entry in the **secondary** palette group.
 - `/lottweaks reload` — Reload item groups from `LotTweaks-ItemGroups.json`.
 
@@ -59,9 +59,9 @@ Item groups are stored in `LotTweaks-ItemGroups.json` inside your `config/` dire
 
 **To customize:**
 
-1. Edit `LotTweaks-ItemGroups.json` directly, or use `/lottweaks add`.
-2. Run `/lottweaks reload` to apply the changes.
-3. If the file contains errors, the offending lines are reported in chat and in the log.
+1. Use the Palette Editor or `/lottweaks add` in game — changes are saved automatically.
+2. Or edit `LotTweaks-ItemGroups.json` directly and run `/lottweaks reload` to apply the changes.
+3. If the file contains errors, they are reported in chat and in the log. The valid entries keep working, but in-game editing is disabled until the file is fixed and reloaded, so that nothing in your file gets overwritten.
 
 **To reset to defaults:**
 
@@ -85,6 +85,7 @@ Yes — feel free to distribute your `LotTweaks-ItemGroups.json`.
 
 ## Recent Changes
 
+- **2.5.0** — Added the in-game Palette Editor (hover an item in a container screen and press the Palette key). An invalid entry in the config no longer stops the rest of the file from loading, `/lottweaks add` now reports its errors in chat, and the config is saved atomically.
 - **2.4.x** — Items with components (enchantments, custom names, etc.) can now be registered as distinct palette entries. Configs are stored as `LotTweaks-ItemGroups.json` (legacy `.txt` configs are auto-migrated).
 - **2.3.7** — Internal rename to clearer feature names: `ExPick` → **Smart Pick**, `Rotate` → **Palette**, `AdjustRange` → **Reach Extension**, `Replace` → **Replace Block**. No functional changes.
 - **2.3.2** — Fixed Smart Pick not working for distant blocks.

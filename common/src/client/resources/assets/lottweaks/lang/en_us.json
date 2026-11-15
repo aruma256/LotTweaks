@@ -1,0 +1,22 @@
+{
+  "key.category.lottweaks.keys": "LotTweaks",
+  "key.lottweaks.smart_pick": "Smart Pick",
+  "key.lottweaks.palette": "Palette",
+  "key.lottweaks.replace_block": "Replace Block",
+  "key.lottweaks.reach_extension": "Reach Extension",
+  "lottweaks.editor.title": "Palette Editor",
+  "lottweaks.editor.group": "Group %s",
+  "lottweaks.editor.new_cycle": "New cycle",
+  "lottweaks.editor.inventory_hint": "Click an item below to add it",
+  "lottweaks.editor.duplicate_in_cycle": "Already in this cycle",
+  "lottweaks.editor.duplicate_in_group": "Already used by another cycle in this group",
+  "lottweaks.editor.cycle_removed": "LotTweaks: a cycle with fewer than 2 items was removed",
+  "lottweaks.command.reload_succeeded": "LotTweaks: Config reloaded.",
+  "lottweaks.command.add.succeeded": "LotTweaks: Added %s items to group %s.",
+  "lottweaks.command.add.duplicate": "LotTweaks: '%s' is already registered (slot %s).",
+  "lottweaks.command.add.hotbar_empty": "LotTweaks: The hotbar is empty.",
+  "lottweaks.command.add.too_few": "LotTweaks: At least 2 items are needed to create a cycle.",
+  "lottweaks.config.editing_disabled": "LotTweaks: Config could not be fully loaded. Editing and saving are disabled. Fix LotTweaks-ItemGroups.json and run /lottweaks reload.",
+  "lottweaks.config.save_failed": "LotTweaks: Could not save changes to the config file. Changes remain in memory only. Check the log for details.",
+  "lottweaks.hud.server_required": "[LotTweaks] Server-side installation (%s or later) is required."
+}
