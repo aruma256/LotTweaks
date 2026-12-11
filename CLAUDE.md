@@ -8,7 +8,7 @@ LotTweaks is a Minecraft mod that adds productivity tweaks for builders in Creat
 
 リポジトリは共通層と loader 層に分かれている（構成は姉妹 mod の PocketPalette `../pocketpalette` と揃えてある）:
 - `common/` - 共通層。単体の Gradle プロジェクトではなく、loader の `build.gradle` が `srcDir` で参照してコンパイルする
-- `fabric/` - Fabric 層 (Minecraft 26.3) **← 現状唯一の loader**
+- `fabric/` - Fabric 層 (Minecraft 26.4) **← 現状唯一の loader**
 
 過去には `forge/` サブディレクトリで Forge 版（Minecraft 1.21、mod version 2.2.5）も保守していたが、メンテナンス停止に伴い削除済み（履歴は git log を参照）。NeoForge 等へ移植する場合は `neoforge/` を兄弟ディレクトリとして追加し、`common/` を同じ要領で取り込む（PocketPalette の `neoforge/` が参考になる）。
 
