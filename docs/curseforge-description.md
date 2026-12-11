@@ -22,6 +22,8 @@ Item groups can be edited in game: open your inventory, hover an item and press 
 
 ![Palette](https://media.forgecdn.net/attachments/422/643/rotation.gif)
 
+**Playing in Survival?** [PocketPalette](https://www.curseforge.com/minecraft/mc-mods/pocketpalette) brings the same item palette to Survival mode.
+
 ### Replace Block
 
 Press the key (default: **G**) while looking at a block to replace it with the item in your main hand.
