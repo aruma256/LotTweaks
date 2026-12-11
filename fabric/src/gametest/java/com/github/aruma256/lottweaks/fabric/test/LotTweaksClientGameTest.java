@@ -10,12 +10,13 @@ import com.github.aruma256.lottweaks.client.palette.ItemGroupsConfigLoader;
 import com.github.aruma256.lottweaks.client.palette.ItemPalette;
 import com.github.aruma256.lottweaks.client.palette.ItemState;
 import com.github.aruma256.lottweaks.client.palette.PaletteConfigManager;
-import com.github.aruma256.lottweaks.fabric.mixin.AbstractContainerScreenAccessor;
+import com.github.aruma256.lottweaks.fabric.LotTweaksFabricClient;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
@@ -203,7 +204,7 @@ public class LotTweaksClientGameTest implements FabricClientGameTest {
 
     private static void awaitHoveredItem(ClientGameTestContext context) {
         context.waitFor(client -> {
-            Slot slot = ((AbstractContainerScreenAccessor) client.gui.screen()).lottweaks$getHoveredSlot();
+            Slot slot = LotTweaksFabricClient.getHoveredSlot((AbstractContainerScreen<?>) client.gui.screen());
             return slot != null && slot.hasItem();
         });
     }

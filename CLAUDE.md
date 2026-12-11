@@ -85,7 +85,7 @@ Resources: `src/client/resources/assets/lottweaks/`（`default-item-groups.json`
 - **同梱 default config は warning 0 で読めること**: そうでないと新規ユーザーが最初から編集できない。default には enchantment 付きの弓があり world の registry が要るので、unit test（`DefaultItemGroupsTest`）は ID のみ、client game test が実際の読み込みを検証する。
 - **Palette Editor は base item（components なし）を追加する**。components 付きで登録するには `/lottweaks add`（ホットバーの並びをそのまま 1 サイクルとして登録）か JSON の手編集。
 - **Palette のキー名 `key.lottweaks.palette` は変えない**: PocketPalette がこの名前で LotTweaks の Palette キーを探し、Creative で同じキーなら LotTweaks に譲る。逆に LotTweaks の Editor は Creative でしか開かないので、Survival では PocketPalette 側が開く。
-- **Text input takes priority over the editor key**: Editor は `AbstractContainerScreen.keyPressed` まで未処理で届いたキーでだけ開く（Creative の検索欄に入力中は開かない）。Fabric は `ContainerKeyHook` でその地点を hook する。
+- **Text input takes priority over the editor key**: Editor は `AbstractContainerScreen.keyPressed` まで未処理で届いたキーでだけ開く（Creative の検索欄に入力中は開かない）。Fabric は `ContainerKeyHook` でその地点を hook し、`isInputCaptured()` の間は開かない（26.4 以降、検索欄に入力中も `super.keyPressed` まで届くため）。
 - **Scroll の向き**: Palette キーを押しながら上スクロールで config の並びを逆順に進む（従来の LotTweaks の挙動。PocketPalette とは逆）。
 
 ### Fabric 層（`fabric/`）
@@ -95,8 +95,8 @@ Resources: `src/client/resources/assets/lottweaks/`（`default-item-groups.json`
   - `MouseScrollRedirector` - スクロール横取り
   - `HotbarRendererHook` - HUD 描画のフック（候補リング、メッセージ。Replace Block の実行もここで駆動）
   - `VanillaPickInvoker` - `Minecraft.pickBlockOrEntity` の invoker
-  - `AbstractContainerScreenAccessor` - Editor 起動用に `hoveredSlot` を公開
-  - `ContainerKeyHook` - `AbstractContainerScreen.keyPressed` 内の `super.keyPressed` を包み、未処理のキーで Editor を開く
+  - `AbstractContainerScreenAccessor` - Editor 起動用に `getHoveredSlot()`（26.4 以降は `SlotWidget` を返す）を公開。`Slot` への変換は `LotTweaksFabricClient.getHoveredSlot`
+  - `ContainerKeyHook` - `AbstractContainerScreen.keyPressed` 内の `super.keyPressed`（2 箇所）を包み、未処理のキーで Editor を開く
 - **Fabric API**: `ClientTickEvents`、`KeyMappingHelper`、`ClientPlayConnectionEvents`、`ClientPlayNetworking` / `ServerPlayNetworking` / `PayloadTypeRegistry`、`ClientCommandRegistrationCallback`、`ScreenEvents` / `ScreenMouseEvents`、`LevelRenderEvents.BEFORE_BLOCK_OUTLINE`、`AttackBlockCallback`、`ServerTickEvents`、`ServerPlayConnectionEvents`。
 
 ## PocketPalette との関係
