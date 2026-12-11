@@ -18,8 +18,10 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.inventory.Slot;
 
 /** Fabric client entry point: connects Fabric API events to {@link LotTweaksClient}. Mixins cover the rest. */
 public class LotTweaksFabricClient implements ClientModInitializer {
@@ -47,7 +49,7 @@ public class LotTweaksFabricClient implements ClientModInitializer {
 				return;
 			}
 			ScreenMouseEvents.allowMouseClick(screen).register((s, event) ->
-					!LotTweaksClient.onContainerMouseClicked(((AbstractContainerScreenAccessor) s).lottweaks$getHoveredSlot(), event));
+					!LotTweaksClient.onContainerMouseClicked(getHoveredSlot((AbstractContainerScreen<?>) s), event));
 		});
 
 		ClientPlayConnectionEvents.INIT.register((handler, client) -> LotTweaksClient.onConnectionInit());
@@ -57,4 +59,9 @@ public class LotTweaksFabricClient implements ClientModInitializer {
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> LotTweaksCommand.register(dispatcher));
 	}
 
+	/** The slot under the mouse in a container screen, or null. */
+	public static Slot getHoveredSlot(AbstractContainerScreen<?> screen) {
+		SlotWidget widget = ((AbstractContainerScreenAccessor) screen).lottweaks$getHoveredSlotWidget();
+		return widget != null ? widget.slot() : null;
+	}
 }
